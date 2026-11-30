@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { projects } from "@/lib/projects";
 
 export default function ProjectShowcase() {
@@ -33,7 +32,6 @@ export default function ProjectShowcase() {
                                             <h3 className="text-2xl md:text-3xl font-[family-name:var(--font-syne)] font-bold">{project.title}</h3>
                                             <p className="text-[#48483E]/80 mt-2 font-medium">{project.type}</p>
                                         </div>
-                                        <Link href="/work" tabIndex={copy === 1 ? -1 : undefined} aria-label={`View our work: ${project.title}`} className="w-12 h-12 shrink-0 rounded-full border border-[#48483E]/20 flex items-center justify-center hover:bg-[#A4BE5B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#48483E]">↗</Link>
                                     </div>
                                 </article>
                             ))}

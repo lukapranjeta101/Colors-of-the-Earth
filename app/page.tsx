@@ -49,12 +49,6 @@ const ParallaxImage = ({ src, alt, className }: { src: string, alt: string, clas
 };
 
 // 3. ARCHITECTURAL GRAPHICS COMPONENTS
-const Crosshair = ({ className }: { className?: string }) => (
-	<svg width="24" height="24" viewBox="0 0 24 24" fill="none" className={`absolute text-[#48483E]/20 pointer-events-none ${className}`}>
-		<path d="M12 0V24M0 12H24" stroke="currentColor" strokeWidth="1" />
-	</svg>
-);
-
 const CircularText = ({ className }: { className?: string }) => (
 	<motion.div
 		animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
@@ -182,8 +176,6 @@ export default function Home() {
 
 			{/* 5. MASSIVE CALL TO ACTION */}
 			<section className="bg-[#F7F5EF] py-20 md:py-40 rounded-t-[3rem] border-t border-[#A4BE5B]/10 relative z-20 overflow-hidden">
-				{/* Graphic: Massive Watermark Crosshair in background */}
-				<Crosshair className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 text-[#48483E]/5 opacity-50 scale-[3]" />
 
 				<div className="max-w-7xl mx-auto px-6 text-center relative z-10">
 					<motion.h2 initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={viewProps} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }} className="text-4xl md:text-8xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mb-12 uppercase leading-none transform-gpu will-change-transform">
