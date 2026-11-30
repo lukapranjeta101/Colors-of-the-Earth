@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, Variants, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import BeforeAfter from "@/components/BeforeAfter";
@@ -19,7 +20,7 @@ const reveal: Variants = {
 	}
 };
 
-const viewProps = { once: false, margin: "0px 0px -100px 0px" };
+const viewProps = { once: true, margin: "0px 0px -100px 0px" };
 
 // 1. GLOBAL NOISE TEXTURE
 const Noise = () => (
@@ -41,10 +42,7 @@ const ParallaxImage = ({ src, alt, className }: { src: string, alt: string, clas
 
 	return (
 		<div ref={ref} className={`relative overflow-hidden ${className}`}>
-			<motion.img
-				style={{ y }} src={src} alt={alt} loading="lazy" decoding="async"
-				className="absolute inset-0 w-full h-[130%] object-cover -top-[15%] will-change-transform"
-			/>
+			<motion.div style={{ y }} className="parallax-media absolute inset-0 w-full h-[130%] -top-[15%] will-change-transform"><Image src={src} alt={alt} fill sizes="(max-width: 767px) 100vw, 65vw" className="object-cover" /></motion.div>
 			<div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
 		</div>
 	);
@@ -89,15 +87,15 @@ const WireframeGlobe = ({ className }: { className?: string }) => (
 export default function Home() {
 
 	return (
-		<div className="w-full relative">
+		<div className="w-full relative home-page">
 			<Noise />
 
             {/* Real project photography leads the homepage. */}
             <section className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-6 pb-20 pt-10 lg:min-h-[740px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:py-16">
                 <div>
-                    <h1 className="text-[18vw] sm:text-[6rem] lg:text-[6.5rem] font-bold font-[family-name:var(--font-syne)] leading-[0.9] tracking-tighter text-[#48483E]">BRINGING<br />NEW LIFE.</h1>
-                    <p className="mt-8 max-w-lg text-lg leading-relaxed text-[#48483E]/70">Quality painting and remodeling in Cleveland, Ohio. Helping homeowners transform their spaces with quality craftsmanship at affordable prices.</p>
-                    <div className="mt-8 flex flex-wrap items-center gap-6">
+                    <h1 className="text-[15vw] sm:text-[6rem] lg:text-[6.5rem] font-bold font-[family-name:var(--font-syne)] leading-[0.9] tracking-tighter text-[#48483E]">BRINGING<br />NEW LIFE.</h1>
+                    <p className="mx-auto lg:mx-0 mt-8 max-w-lg text-lg leading-relaxed text-[#48483E]/70">Quality painting and remodeling in Cleveland, Ohio. Helping homeowners transform their spaces with quality craftsmanship at affordable prices.</p>
+                    <div className="mt-8 flex flex-wrap justify-center lg:justify-start items-center gap-6">
                         <Link href="/work" className="rounded-full bg-[#A4BE5B] px-8 py-4 font-bold text-[#48483E] transition-colors hover:bg-[#48483E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A4BE5B] hover:text-[#FEFFFA]">See Our Work</Link>
                         <Link href="/contact" className="border-b border-[#A4BE5B] py-2 font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A4BE5B]">Get In Touch</Link>
                     </div>
@@ -106,11 +104,11 @@ export default function Home() {
             </section>
 
 			{/* 2. THE PHILOSOPHY */}
-			<section className="bg-[#F7F5EF] py-32 border-t border-[#48483E]/5 relative z-10 overflow-hidden">
+			<section className="bg-[#F7F5EF] py-16 md:py-32 border-t border-[#48483E]/5 relative z-10 overflow-hidden">
 				{/* Graphic: Circular Text rotating in the background */}
 				<CircularText className="-left-10 top-20 hidden lg:block" />
 
-				<div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+				<div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center relative z-10">
 					<motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={viewProps} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] as const }} className="w-full shadow-2xl rounded-3xl overflow-hidden transform-gpu will-change-transform">
 						<ParallaxImage src="/images/projects/painting-in-progress.webp" alt="Colors of the Earth painter working on a blue home exterior" className="aspect-[4/5] bg-gray-200" />
 					</motion.div>
@@ -119,7 +117,7 @@ export default function Home() {
 						<span className="text-sm font-bold tracking-widest uppercase text-[#48483E] mb-6 flex items-center gap-4">
 							<span className="w-12 h-px bg-[#A4BE5B]"></span> Our Philosophy
 						</span>
-						<h2 className="text-5xl md:text-7xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mb-8 leading-tight">
+						<h2 className="text-4xl md:text-7xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mb-8 leading-tight">
 							QUALITY WORK. FAIR PRICES.
 						</h2>
 						<p className="text-[#48483E]/70 text-lg leading-relaxed mb-6 font-medium">
@@ -136,17 +134,17 @@ export default function Home() {
 			</section>
 
 			{/* MASSIVE PARALLAX BREAK */}
-			<section className="w-full h-[60vh] md:h-[80vh] relative overflow-hidden bg-[#48483E]">
+			<section className="w-full h-[45svh] md:h-[80vh] relative overflow-hidden bg-[#48483E]">
 				<ParallaxImage src="/images/projects/exterior-porch.webp" alt="Newly painted home exterior" className="absolute inset-0 w-full h-full opacity-60" />
 				<div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-					<motion.h2 initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={viewProps} transition={{ duration: 1 }} className="text-[#FEFFFA] text-5xl md:text-9xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mix-blend-overlay transform-gpu will-change-transform">
+					<motion.h2 initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={viewProps} transition={{ duration: 1 }} className="px-5 text-center text-[#FEFFFA] text-4xl md:text-9xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mix-blend-overlay transform-gpu will-change-transform">
 						ATTENTION TO DETAIL.
 					</motion.h2>
 				</div>
 			</section>
 
 			{/* 3. TECHNICAL ARCHITECTURE */}
-			<section className="bg-[#F7F5EF] text-[#48483E] py-32 relative z-10 overflow-hidden">
+			<section className="bg-[#F7F5EF] text-[#48483E] py-16 md:py-32 relative z-10 overflow-hidden">
 				<div className="absolute inset-0 bg-[linear-gradient(to_right,#48483e0a_1px,transparent_1px),linear-gradient(to_bottom,#48483e0a_1px,transparent_1px)] bg-[size:40px_40px]"></div>
 
 				{/* Graphic: Rotating 3D Wireframe Globe */}
@@ -154,11 +152,11 @@ export default function Home() {
 
 				<div className="max-w-7xl mx-auto px-6 relative z-10">
 					<motion.div initial="hidden" whileInView="visible" viewport={viewProps} variants={reveal} className="mb-20 text-center">
-						<h2 className="text-5xl md:text-7xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mb-6">BUILT ON <span className="text-[#48483E]">EXPERIENCE.</span></h2>
+						<h2 className="text-4xl md:text-7xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mb-6">BUILT ON <span className="text-[#48483E]">EXPERIENCE.</span></h2>
 						<p className="text-[#48483E]/80 max-w-2xl mx-auto text-lg font-medium">Every project matters. We bring years of hands-on experience to every home we work on, with an eye for detail and a commitment to doing the job right.</p>
 					</motion.div>
 
-					<div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 						{[
 							{ stat: "7", label: "Years in Business", desc: "Proudly serving homeowners across Cleveland." },
 							{ stat: "Local", label: "Cleveland-Based", desc: "Based right here in Cleveland, Ohio." },
@@ -183,12 +181,12 @@ export default function Home() {
 			<ProjectShowcase />
 
 			{/* 5. MASSIVE CALL TO ACTION */}
-			<section className="bg-[#F7F5EF] py-40 rounded-t-[3rem] border-t border-[#A4BE5B]/10 relative z-20 overflow-hidden">
+			<section className="bg-[#F7F5EF] py-20 md:py-40 rounded-t-[3rem] border-t border-[#A4BE5B]/10 relative z-20 overflow-hidden">
 				{/* Graphic: Massive Watermark Crosshair in background */}
 				<Crosshair className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 text-[#48483E]/5 opacity-50 scale-[3]" />
 
 				<div className="max-w-7xl mx-auto px-6 text-center relative z-10">
-					<motion.h2 initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={viewProps} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }} className="text-5xl md:text-8xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mb-12 uppercase leading-none transform-gpu will-change-transform">
+					<motion.h2 initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={viewProps} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }} className="text-4xl md:text-8xl font-bold font-[family-name:var(--font-syne)] tracking-tighter mb-12 uppercase leading-none transform-gpu will-change-transform">
 						Ready to transform <br /> your <span className="text-[#48483E]">home?</span>
 					</motion.h2>
 					<motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={viewProps} transition={{ duration: 0.8, delay: 0.2 }}>

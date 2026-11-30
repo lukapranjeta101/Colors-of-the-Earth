@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, Variants, useScroll, useTransform } from "framer-motion";
 import { projects as PROJECTS } from "@/lib/projects";
 
@@ -7,7 +8,7 @@ const reveal: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
 };
-const viewProps = { once: false, margin: "0px 0px -100px 0px" };
+const viewProps = { once: true, margin: "0px 0px -100px 0px" };
 
 const Noise = () => (
     <div className="pointer-events-none fixed inset-0 z-[100] h-full w-full opacity-[0.04] mix-blend-difference">
@@ -24,7 +25,7 @@ const ParallaxImage = ({ src, alt, className }: { src: string, alt: string, clas
     const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
     return (
         <div ref={ref} className={`relative overflow-hidden ${className}`}>
-            <motion.img style={{ y }} src={src} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 w-full h-[130%] object-cover -top-[15%] will-change-transform" />
+            <motion.div style={{ y }} className="parallax-media absolute inset-0 w-full h-[130%] -top-[15%] will-change-transform"><Image src={src} alt={alt} fill sizes="(max-width: 767px) 100vw, 65vw" className="object-cover" /></motion.div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
         </div>
     );
@@ -39,11 +40,11 @@ const Crosshair = ({ className }: { className?: string }) => (
 
 export default function Work() {
     return (
-        <div className="w-full relative min-h-screen bg-[#F7F5EF]">
+        <div className="w-full relative min-h-screen bg-[#F7F5EF] work-page">
             <Noise />
 
             {/* Hero */}
-            <section className="relative pt-40 pb-20 px-6 max-w-7xl mx-auto border-b border-[#48483E]/10">
+            <section className="relative pt-12 pb-12 md:pt-24 md:pb-20 px-6 max-w-7xl mx-auto border-b border-[#48483E]/10">
                 <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_70%_100%_at_50%_0%,#000_20%,transparent_100%)]"></div>
                 <Crosshair className="top-40 left-6 md:left-12 hidden md:block" />
                 <Crosshair className="top-40 right-6 md:right-12 hidden md:block" />
@@ -57,23 +58,23 @@ export default function Work() {
             </section>
 
             {/* Grid */}
-            <section className="max-w-7xl mx-auto px-6 py-32">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-24">
+            <section className="max-w-7xl mx-auto px-6 py-16 md:py-32">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 md:gap-y-24">
                     {PROJECTS.map((project, idx) => (
                         <motion.div
                             key={project.id}
                             initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={viewProps} transition={{ duration: 0.8, delay: idx % 2 === 0 ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] as const }}
-                            className={`group cursor-pointer ${idx % 2 !== 0 ? 'md:mt-32' : ''}`}
+                            className={`group ${idx % 2 !== 0 ? 'md:mt-32' : ''}`}
                         >
                             <div className="w-full aspect-[4/5] rounded-3xl overflow-hidden mb-6 relative border border-[#A4BE5B]/10 transition-colors duration-500 shadow-xl group-hover:shadow-[0_20px_50px_rgba(164,190,91,0.15)] transform-gpu will-change-transform">
                                 <ParallaxImage src={project.img} alt={project.alt} className="w-full h-full pointer-events-none" />
                             </div>
-                            <div className="flex justify-between items-end px-2">
+                            <div className="flex flex-col md:flex-row justify-center md:justify-between items-center md:items-end gap-4 px-2">
                                 <div>
-                                    <h3 className="text-3xl font-[family-name:var(--font-syne)] font-bold group-hover:text-[#48483E] transition-colors">{project.title}</h3>
+                                    <h3 className="text-2xl md:text-3xl font-[family-name:var(--font-syne)] font-bold group-hover:text-[#48483E] transition-colors">{project.title}</h3>
                                     <p className="text-[#48483E]/80 mt-2 font-medium tracking-wide uppercase text-xs">{project.type}</p>
                                 </div>
-                                <div className="w-10 h-10 rounded-full border border-[#48483E]/20 flex items-center justify-center group-hover:bg-[#A4BE5B] group-hover:border-[#A4BE5B] group-hover:text-[#48483E] transition-colors duration-300">
+                                <div className="hidden md:flex w-10 h-10 rounded-full border border-[#48483E]/20 flex items-center justify-center group-hover:bg-[#A4BE5B] group-hover:border-[#A4BE5B] group-hover:text-[#48483E] transition-colors duration-300">
                                     ↗
                                 </div>
                             </div>

@@ -6,7 +6,6 @@ const reveal: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
 };
-const viewProps = { once: false, margin: "0px 0px -100px 0px" };
 
 const Noise = () => (
     <div className="pointer-events-none fixed inset-0 z-[100] h-full w-full opacity-[0.04] mix-blend-difference">
@@ -22,7 +21,7 @@ const Crosshair = ({ className }: { className?: string }) => (
 
 export default function Contact() {
     return (
-        <div className="w-full relative min-h-screen bg-[#F7F5EF] overflow-hidden flex flex-col justify-center">
+        <div className="w-full relative min-h-screen bg-[#F7F5EF] overflow-hidden flex flex-col justify-center contact-page">
             <Noise />
 
             {/* Ambient Lighting */}
@@ -34,7 +33,7 @@ export default function Contact() {
             <Crosshair className="top-32 left-12 hidden lg:block" />
             <Crosshair className="bottom-32 right-12 hidden lg:block" />
 
-            <section className="relative w-full max-w-7xl mx-auto px-6 py-32 grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <section className="relative w-full max-w-7xl mx-auto px-6 py-16 md:py-32 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20">
 
                 {/* Left Side: Typography */}
                 <motion.div initial="hidden" animate="visible" variants={reveal} className="flex flex-col justify-center">
@@ -42,7 +41,7 @@ export default function Contact() {
                     <h1 className="text-[12vw] md:text-[6rem] font-bold font-[family-name:var(--font-syne)] leading-[0.85] tracking-tighter uppercase text-[#48483E] mb-8">
                         LET&apos;S TALK <br /> <span className="text-[#48483E]">ABOUT IT.</span>
                     </h1>
-                    <p className="text-xl text-[#48483E]/80 font-medium leading-relaxed max-w-md mb-12">
+                    <p className="text-xl text-[#48483E]/80 font-medium leading-relaxed max-w-md mx-auto lg:mx-0 mb-8 lg:mb-12">
                         Thinking about painting or remodeling your home? Get in touch and tell us what you have in mind.
                     </p>
 
@@ -64,19 +63,19 @@ export default function Contact() {
                 {/* Right Side: Form */}
                 <motion.div
                     initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] as const }}
-                    className="bg-[#F7F5EF]/60 backdrop-blur-xl border border-[#48483E]/10 p-10 md:p-14 rounded-3xl shadow-xl"
+                    className="bg-[#F7F5EF]/60 backdrop-blur-xl border border-[#48483E]/10 p-5 sm:p-8 lg:p-14 rounded-3xl shadow-xl"
                 >
                     <form className="space-y-12">
 
                         <div className="relative group">
-                            <input type="text" id="name" placeholder=" " className="peer w-full bg-transparent border-b-2 border-[#48483E]/10 py-4 text-xl text-[#48483E] focus:outline-none focus:border-[#A4BE5B] transition-colors" required />
+                            <input type="text" id="name" autoComplete="name" placeholder=" " className="peer w-full bg-transparent border-b-2 border-[#48483E]/10 py-4 text-xl text-[#48483E] focus:outline-none focus:border-[#A4BE5B] transition-colors" required />
                             <label htmlFor="name" className="absolute left-0 top-4 text-xl text-[#48483E]/80 font-medium transition-all duration-300 peer-focus:-top-6 peer-focus:text-sm peer-focus:text-[#48483E] peer-focus:font-bold peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-sm peer-[:not(:placeholder-shown)]:font-bold cursor-text">
                                 Your Name
                             </label>
                         </div>
 
                         <div className="relative group">
-                            <input type="email" id="email" placeholder=" " className="peer w-full bg-transparent border-b-2 border-[#48483E]/10 py-4 text-xl text-[#48483E] focus:outline-none focus:border-[#A4BE5B] transition-colors" required />
+                            <input type="email" id="email" autoComplete="email" placeholder=" " className="peer w-full bg-transparent border-b-2 border-[#48483E]/10 py-4 text-xl text-[#48483E] focus:outline-none focus:border-[#A4BE5B] transition-colors" required />
                             <label htmlFor="email" className="absolute left-0 top-4 text-xl text-[#48483E]/80 font-medium transition-all duration-300 peer-focus:-top-6 peer-focus:text-sm peer-focus:text-[#48483E] peer-focus:font-bold peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-sm peer-[:not(:placeholder-shown)]:font-bold cursor-text">
                                 Email Address
                             </label>
@@ -85,14 +84,14 @@ export default function Contact() {
                         <div className="relative group">
                             <textarea id="details" rows={4} placeholder=" " className="peer w-full bg-transparent border-b-2 border-[#48483E]/10 py-4 text-xl text-[#48483E] focus:outline-none focus:border-[#A4BE5B] transition-colors resize-none" required></textarea>
                             <label htmlFor="details" className="absolute left-0 top-4 text-xl text-[#48483E]/80 font-medium transition-all duration-300 peer-focus:-top-6 peer-focus:text-sm peer-focus:text-[#48483E] peer-focus:font-bold peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-sm peer-[:not(:placeholder-shown)]:font-bold cursor-text">
-                                Project Details & Timeline
+                                Project details
                             </label>
                         </div>
 
                         <motion.button
                             type="submit"
                             whileHover={{ y: -4 }} whileTap={{ y: 2 }}
-                            className="w-full bg-[#A4BE5B] text-[#48483E] px-8 py-5 rounded-full font-bold text-lg uppercase tracking-widest hover:shadow-[0_15px_30px_rgba(164,190,91,0.3)] transition-shadow duration-300 transform-gpu will-change-transform hover:bg-[#48483E] hover:text-[#FEFFFA]"
+                            className="w-full bg-[#A4BE5B] text-[#48483E] px-4 py-4 rounded-full font-bold text-base md:text-lg uppercase tracking-widest hover:shadow-[0_15px_30px_rgba(164,190,91,0.3)] transition-shadow duration-300 transform-gpu will-change-transform hover:bg-[#48483E] hover:text-[#FEFFFA]"
                         >
                             Submit Inquiry
                         </motion.button>

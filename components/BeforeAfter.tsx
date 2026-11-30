@@ -14,7 +14,7 @@ export default function BeforeAfter() {
           </div>
         ))}
       </div>
-      <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-[#48483E]/70">
+      <figcaption className="mt-4 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center text-sm text-[#48483E]/70">
         <span className="font-semibold">A fresh start for a weathered deck.</span>
         <span>Our work, from start to finish.</span>
       </figcaption>

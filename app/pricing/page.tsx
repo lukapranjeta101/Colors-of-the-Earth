@@ -7,7 +7,7 @@ const reveal: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
 };
-const viewProps = { once: false, margin: "0px 0px -100px 0px" };
+const viewProps = { once: true, margin: "0px 0px -100px 0px" };
 
 const Noise = () => (
     <div className="pointer-events-none fixed inset-0 z-[100] h-full w-full opacity-[0.04] mix-blend-difference">
@@ -28,28 +28,28 @@ const WireframeGlobe = ({ className }: { className?: string }) => (
 
 export default function Pricing() {
     return (
-        <div className="w-full relative min-h-screen bg-[#F7F5EF] overflow-hidden">
+        <div className="w-full relative min-h-screen bg-[#F7F5EF] overflow-hidden services-page">
             <Noise />
             <WireframeGlobe className="-right-20 top-20" />
 
-            <section className="relative pt-40 pb-20 px-6 max-w-7xl mx-auto">
-                <motion.div initial="hidden" animate="visible" variants={reveal} className="text-center relative z-10 mb-32">
+            <section className="relative pt-12 pb-12 md:pt-24 md:pb-20 px-6 max-w-7xl mx-auto">
+                <motion.div initial="hidden" animate="visible" variants={reveal} className="text-center relative z-10 mb-12 md:mb-24">
                     <h1 className="text-[10vw] md:text-[7rem] font-bold font-[family-name:var(--font-syne)] leading-[0.85] tracking-tighter uppercase text-[#48483E]">
                         OUR <br /> <span className="text-[#48483E]">SERVICES.</span>
                     </h1>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                     {/* Tier 1 - Light */}
                     <motion.div
                         initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={viewProps} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
-                        className="border border-[#48483E]/10 rounded-3xl p-10 md:p-14 bg-[#F7F5EF]/50 backdrop-blur-xl shadow-xl relative overflow-hidden group hover:border-[#A4BE5B]/30 transition-colors"
+                        className="border border-[#48483E]/10 rounded-3xl p-5 sm:p-8 lg:p-14 bg-[#F7F5EF]/50 backdrop-blur-xl shadow-xl relative overflow-hidden group hover:border-[#A4BE5B]/30 transition-colors"
                     >
                         <div className="absolute top-0 right-0 p-8 text-[#48483E]/10 font-[family-name:var(--font-syne)] font-bold text-6xl group-hover:text-[#48483E]/5 transition-colors">01</div>
                         <div className="relative mb-8 aspect-[4/3] overflow-hidden rounded-2xl"><Image src="/images/projects/exterior-blue.webp" alt="Deep blue exterior siding with white trim" fill sizes="(max-width: 768px) 85vw, 40vw" className="object-cover" /></div>
-                        <h3 className="text-4xl font-[family-name:var(--font-syne)] font-bold mb-4 text-[#48483E]">Painting</h3>
+                        <h3 className="text-3xl md:text-3xl md:text-4xl font-[family-name:var(--font-syne)] font-bold mb-4 text-[#48483E]">Painting</h3>
                         <p className="text-[#48483E]/80 mb-8 font-medium">Refresh your home&apos;s appearance with quality painting and attention to detail.</p>
-                        <div className="text-3xl font-bold mb-10 text-[#48483E]">Contact for Details</div>
+                        <div className="text-2xl md:text-3xl font-bold mb-10 text-[#48483E]">Contact for Details</div>
 
                         <ul className="space-y-4 mb-12 text-[#48483E]/80 font-medium">
                             <li className="flex gap-4"><span className="text-[#48483E]">✓</span> Interior Painting</li>
@@ -68,16 +68,16 @@ export default function Pricing() {
                     {/* Tier 2 - Dark Flagship */}
                     <motion.div
                         initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={viewProps} transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] as const }}
-                        className="border border-[#A4BE5B]/30 rounded-3xl p-10 md:p-14 bg-[#FEFFFA] text-[#48483E] shadow-2xl shadow-[#A4BE5B]/10 relative overflow-hidden group"
+                        className="border border-[#A4BE5B]/30 rounded-3xl p-5 sm:p-8 lg:p-14 bg-[#FEFFFA] text-[#48483E] shadow-2xl shadow-[#A4BE5B]/10 relative overflow-hidden group"
                     >
                         {/* Ambient inner glow */}
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(164,190,91,0.15),transparent_50%)]"></div>
 
                         <div className="absolute top-0 right-0 p-8 text-[#48483E]/5 font-[family-name:var(--font-syne)] font-bold text-6xl group-hover:text-[#48483E]/20 transition-colors">02</div>
                         <div className="relative mb-8 aspect-[4/3] overflow-hidden rounded-2xl"><Image src="/images/projects/kitchen-white.webp" alt="Kitchen renovation with white cabinets and a stone backsplash" fill sizes="(max-width: 768px) 85vw, 40vw" className="object-cover" /></div>
-                        <h3 className="text-4xl font-[family-name:var(--font-syne)] font-bold mb-4">Remodeling</h3>
+                        <h3 className="text-3xl md:text-3xl md:text-4xl font-[family-name:var(--font-syne)] font-bold mb-4">Remodeling</h3>
                         <p className="text-[#48483E]/80 mb-8 font-medium">Improve your living spaces with thoughtful remodeling and quality craftsmanship.</p>
-                        <div className="text-3xl font-bold mb-10 text-[#48483E]">Contact for Details</div>
+                        <div className="text-2xl md:text-3xl font-bold mb-10 text-[#48483E]">Contact for Details</div>
 
                         <ul className="space-y-4 mb-12 text-[#48483E]/80 font-medium relative z-10">
                             <li className="flex gap-4"><span className="text-[#48483E]">✓</span> Kitchen & Bathroom Remodeling</li>

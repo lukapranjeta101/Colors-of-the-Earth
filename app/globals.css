@@ -18,3 +18,26 @@
 }
 .showcase-window[data-paused="true"] .showcase-track,
 .showcase-window:focus-within .showcase-track { animation-play-state: paused; }
+
+/* Phone layouts keep content centered without compromising form readability. */
+@media (max-width: 767px) {
+  .home-page, .work-page, .services-page, .contact-page { text-align: center; }
+  .home-page section > div { min-width: 0; }
+  .home-page h2, .services-page h3 { overflow-wrap: break-word; }
+  .home-page span.flex { justify-content: center; }
+  .services-page li { justify-content: center; }
+  .contact-page form { text-align: left; }
+  .contact-page input, .contact-page textarea { font-size: 16px; }
+  .contact-page label { font-size: 16px; }
+  .showcase-track { animation-duration: 85s; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-page > section:first-of-type { text-align: center; }
+  .contact-page h1 { font-size: 5rem; }
+}
+html { scroll-padding-top: 6rem; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid #A4BE5B; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .parallax-media { transform: none !important; top: 0; height: 100%; will-change: auto; }
+}

@@ -22,7 +22,8 @@ export default function ScrollToTop() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 20, scale: 0.8 }}
                     onClick={scrollToTop}
-                    className="fixed bottom-8 right-8 z-50 p-4 bg-[#48483E] text-[#FEFFFA] rounded-full shadow-2xl hover:bg-[#48483E]/80 transition-colors group"
+                    aria-label="Back to top"
+                    className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-40 p-3 md:p-4 bg-[#48483E] text-[#FEFFFA] rounded-full shadow-2xl hover:bg-[#48483E]/80 transition-colors group"
                 >
                     <ArrowUp size={20} className="group-hover:-translate-y-1 transition-transform" />
                 </motion.button>
