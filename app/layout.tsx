@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
-			<body className={`${syne.variable} ${dmSans.variable} font-sans bg-[#F7F5EF] text-[#243D30] overflow-x-hidden selection:bg-[#243D30] selection:text-[#F7F5EF]`}>
+			<body className={`${syne.variable} ${dmSans.variable} font-sans bg-[#F7F5EF] text-[#48483E] overflow-x-hidden selection:bg-[#A4BE5B] selection:text-[#48483E]`}>
 				<Navbar />
 				<main className="pt-24 min-h-screen">
 					{children}

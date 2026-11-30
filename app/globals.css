@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+/* Two identical groups make the rightward loop seamless at every screen width. */
+.showcase-window { overflow: hidden; }
+.showcase-track {
+  display: flex;
+  width: max-content;
+  animation: showcase-right 100s linear infinite;
+  will-change: transform;
+}
+.showcase-group { display: flex; flex-shrink: 0; gap: 2rem; padding-right: 2rem; }
+.showcase-card { flex: 0 0 auto; width: 80vw; }
+@media (min-width: 768px) { .showcase-card { width: 400px; } }
+@media (min-width: 1024px) { .showcase-card { width: 500px; } }
+@keyframes showcase-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.showcase-window[data-paused="true"] .showcase-track,
+.showcase-window:focus-within .showcase-track { animation-play-state: paused; }
