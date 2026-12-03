@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { contact } from "@/lib/contact";
 import { motion, Variants } from "framer-motion";
 
 const reveal: Variants = {
@@ -48,10 +49,12 @@ export default function Contact() {
                     <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-2xl"><Image src="/images/projects/kitchen-gray.webp" alt="Gray kitchen cabinetry from a Colors of the Earth remodeling project" fill sizes="(max-width: 1023px) 90vw, 40vw" className="object-cover" /></div>
 
                     <div className="space-y-6">
-                        {/* PLACEHOLDER: email not yet provided by client, update once available */}
+                        <div>
+                            <a href={contact.phoneHref} className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#A4BE5B] px-6 py-4 font-bold text-[#48483E] transition-colors hover:bg-[#48483E] hover:text-[#FEFFFA]">Call Now: {contact.phone}</a>
+                        </div>
                         <div>
                             <div className="text-xs font-bold uppercase tracking-widest text-[#48483E]/80 mb-2">Email</div>
-                            <p className="text-xl font-bold text-[#48483E]">Coming Soon</p>
+                            <a href={contact.emailHref} className="inline-block max-w-full break-all py-2 text-lg sm:text-xl font-bold text-[#48483E] underline decoration-[#A4BE5B] underline-offset-4">{contact.email}</a>
                         </div>
                         <div>
                             <div className="text-xs font-bold uppercase tracking-widest text-[#48483E]/80 mb-2">Location</div>

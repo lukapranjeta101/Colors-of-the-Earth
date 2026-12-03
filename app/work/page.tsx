@@ -2,7 +2,14 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, Variants, useScroll, useTransform } from "framer-motion";
-import { projects as PROJECTS } from "@/lib/projects";
+import { projects } from "@/lib/projects";
+
+const PROJECTS = projects.map((project) => project.id === 4
+    ? { ...project, img: "/images/projects/deckimage.jpeg", alt: "Rebuilt wooden entry deck with new stairs and railings beside the home" }
+    : project.id === 5
+        ? { ...project, img: "/images/projects/kitchen-cabinetry.webp", alt: "White kitchen cabinetry with wood countertops and a subway tile backsplash" }
+        : project
+);
 
 const reveal: Variants = {
     hidden: { opacity: 0, y: 50 },

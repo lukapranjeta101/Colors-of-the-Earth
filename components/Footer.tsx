@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { contact } from "@/lib/contact";
 export default function Footer() {
     return (
         <footer className="bg-[#48483E] text-[#FEFFFA] py-12 md:py-20 text-center md:text-left border-t border-[#FEFFFA]/15">
@@ -18,6 +19,10 @@ export default function Footer() {
                     <p className="text-[#FEFFFA]/80 max-w-sm mx-auto md:mx-0 text-sm leading-relaxed">
                         Quality painting and remodeling for homeowners in Cleveland, Ohio. Bringing new life to your home, one project at a time.
                     </p>
+                    <div className="mt-5 flex flex-col items-center md:items-start text-sm">
+                        <a href={contact.phoneHref} className="inline-flex min-h-11 items-center text-[#A4BE5B] hover:text-[#FEFFFA]">Call Now: {contact.phone}</a>
+                        <a href={contact.emailHref} className="inline-flex min-h-11 max-w-full items-center break-all text-[#FEFFFA]/80 hover:text-[#A4BE5B]">{contact.email}</a>
+                    </div>
                 </div>
 
                 <div>

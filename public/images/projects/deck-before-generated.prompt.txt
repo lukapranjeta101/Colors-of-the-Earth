@@ -1,0 +1,6 @@
+Generated using the built-in image generation tool. Resized to 1512 x 1512 pixels to match deckimage.jpeg.
+
+Prompt:
+Create a photorealistic square before-renovation illustration for a deck comparison. Image 1 is the reference for old materials: weathered gray wood, peeling white paint, white lattice skirt. Image 2 is the composition target: preserve its exact square framing, camera angle, house siding, door, windows, black mailbox, garden and sunlight. Depict the deck in image 2 as an old weathered painted deck with peeling white railings, gray worn steps and white lattice skirt, informed by image 1. Keep the complete stairs and railing in frame, same perspective and subject scale as image 2. Natural believable residential photograph. No text, borders or watermarks. Output square 1512 by 1512 pixels if supported.
+
+Reference images: deck-before.webp and deckimage.jpeg.

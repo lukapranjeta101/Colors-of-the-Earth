@@ -49,20 +49,6 @@ const ParallaxImage = ({ src, alt, className }: { src: string, alt: string, clas
 };
 
 // 3. ARCHITECTURAL GRAPHICS COMPONENTS
-const CircularText = ({ className }: { className?: string }) => (
-	<motion.div
-		animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-		className={`absolute pointer-events-none transform-gpu ${className}`}
-	>
-		<svg viewBox="0 0 100 100" width="120" height="120" className="text-[#48483E]/80 fill-current">
-			<path id="circlePath" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="none" />
-			<text fontSize="11" fontWeight="bold" letterSpacing="3">
-				<textPath href="#circlePath" startOffset="0%">QUALITY CRAFTSMANSHIP • COLORS OF THE EARTH •</textPath>
-			</text>
-		</svg>
-	</motion.div>
-);
-
 const WireframeGlobe = ({ className }: { className?: string }) => (
 	<motion.div
 		animate={{ rotateY: 360, rotateX: 360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
@@ -85,7 +71,7 @@ export default function Home() {
 			<Noise />
 
             {/* Real project photography leads the homepage. */}
-            <section className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-6 pb-20 pt-10 lg:min-h-[740px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:py-16">
+            <section className="relative mx-auto grid w-full max-w-[1440px] items-center gap-12 px-6 pb-20 pt-10 lg:min-h-[740px] lg:grid-cols-[0.8fr_1.2fr] lg:gap-10 lg:py-16">
                 <div>
                     <h1 className="text-[15vw] sm:text-[6rem] lg:text-[6.5rem] font-bold font-[family-name:var(--font-syne)] leading-[0.9] tracking-tighter text-[#48483E]">BRINGING<br />NEW LIFE.</h1>
                     <p className="mx-auto lg:mx-0 mt-8 max-w-lg text-lg leading-relaxed text-[#48483E]/70">Quality painting and remodeling in Cleveland, Ohio. Helping homeowners transform their spaces with quality craftsmanship at affordable prices.</p>
@@ -99,9 +85,6 @@ export default function Home() {
 
 			{/* 2. THE PHILOSOPHY */}
 			<section className="bg-[#F7F5EF] py-16 md:py-32 border-t border-[#48483E]/5 relative z-10 overflow-hidden">
-				{/* Graphic: Circular Text rotating in the background */}
-				<CircularText className="-left-10 top-20 hidden lg:block" />
-
 				<div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center relative z-10">
 					<motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={viewProps} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] as const }} className="w-full shadow-2xl rounded-3xl overflow-hidden transform-gpu will-change-transform">
 						<ParallaxImage src="/images/projects/painting-in-progress.webp" alt="Colors of the Earth painter working on a blue home exterior" className="aspect-[4/5] bg-gray-200" />
