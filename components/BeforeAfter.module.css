@@ -1,0 +1,11 @@
+.after {
+  opacity: 0;
+  animation: deck-crossfade 4.8s ease-in-out infinite;
+}
+
+/* Hold each photo for 1.2 seconds, with a 1.2-second dissolve each way. */
+@keyframes deck-crossfade {
+  0%, 25%, 100% { opacity: 0; }
+  50%, 75% { opacity: 1; }
+}
+

@@ -1,0 +1,5 @@
+Tool: built-in image generation, followed by resizing to 1512 x 1512.
+Source: deck-before.webp
+Prompt: Outpaint only the left and right borders to make a square. Preserve the entire original photo centered at 75% canvas width and 100% height. Add 12.5% width on each side. Preserve the weathered white deck railing, peeling paint, lattice, house siding, window, mulch, plants and light. No cropping, stretching, retouching or replacement. Generate seamless continuations only outside the original boundaries. No text or borders.
+Refinement prompt: Repair only the two outer side strips to seamlessly continue the central original, aligning siding lines, railing, lattice and soil. Keep square full canvas.
+Note: Generative expansion is not guaranteed to preserve source pixels exactly.
