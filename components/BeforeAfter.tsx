@@ -12,7 +12,7 @@ export default function BeforeAfter() {
     <figure className="mx-auto w-full max-w-[520px]">
       <div className="relative aspect-square overflow-hidden rounded-3xl bg-[#E9E8E1] shadow-[0_16px_48px_-20px_rgba(72,72,62,0.35)] ring-1 ring-[#48483E]/10">
         <div className="absolute inset-0 bg-[#E9E8E1]">
-          <Image src="/images/projects/deck-before-expanded.jpeg" alt="Original deck with peeling paint and weathered wood railings" fill preload sizes="(max-width: 567px) calc(100vw - 48px), 520px" className="object-contain" />
+          <Image src="/images/projects/deck-before-expanded-v2.jpeg" alt="Original deck with peeling paint and weathered wood railings" fill preload sizes="(max-width: 567px) calc(100vw - 48px), 520px" className="object-contain" />
           <span className="absolute left-4 top-4 rounded-full bg-[#F7F5EF]/95 px-4 py-2 text-sm font-bold text-[#48483E] shadow-sm sm:left-6 sm:top-6">Before</span>
         </div>
         <div className={`absolute inset-0 bg-[#E9E8E1] ${styles.after}`} style={{ animationPlayState: paused ? "paused" : "running" }}>

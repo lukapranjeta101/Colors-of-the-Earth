@@ -15,20 +15,56 @@ following still needs to come from Joel:
   actual completed jobs. They are labeled "Sample Photo" in the UI. Replace
   the Unsplash URLs in `app/page.tsx` and `app/work/page.tsx` with real
   photos once Joel sends them.
-- [ ] **Business phone number.**
-- [ ] **Business email address.** The Contact page currently shows "Coming
-  Soon" instead of a real email (see `app/contact/page.tsx`).
+- [x] **Business phone number.** 440-867-3754 (`lib/contact.ts`, `lib/site.ts`).
+- [x] **Business email address.** JDaugherty1994@gmail.com (`lib/contact.ts`, `lib/site.ts`).
+- [x] **Domain name.** colorsoftheearthllc.com — wired into `lib/site.ts`,
+  used for canonical URLs, Open Graph/Twitter cards, the LocalBusiness
+  schema, `app/sitemap.ts`, and `app/robots.ts`. **Still needed: actually
+  point the domain's DNS at wherever this site gets hosted/deployed, and
+  confirm Google Search Console verification once it's live.**
 - [ ] **Confirmed list of services and any real pricing/packages.** The
   Services page currently uses broad category descriptions (Painting,
   Remodeling) with "Contact for Details" in place of prices.
 - [ ] **Any desired social media links.** Footer currently shows
-  placeholder Facebook / Instagram / Google links pointing to "#".
-- [ ] **Domain name and hosting information.**
+  placeholder Facebook / Instagram / Google links pointing to "#". Once
+  real profile URLs exist, also add them to the `sameAs` array on the
+  LocalBusiness schema in `app/layout.tsx` (omitted for now — a `sameAs`
+  pointing at "#" would hurt rather than help local SEO).
+- [ ] **Google Business Profile.** Not yet claimed/created. This matters
+  more for local map-pack rankings than anything on the site itself —
+  recommend Joel claim/verify a GBP listing as a service-area business
+  (no public address) covering the same cities listed in `lib/site.ts`'s
+  `areaServed`, matching the NAP (Name/Address/Phone) info exactly.
 - [ ] **Approval of the final website copy** (headlines, body text, stat
   callouts on the homepage, etc).
 - [ ] **Approval of the temporary color palette** (Primary Forest Green
   `#335B46`, Dark Forest Green `#243D30`, Sage Green `#A6B59B`, Warm
   Off-White `#F7F5EF`, Earth Beige `#DCD5C7`, Dark Charcoal `#292D29`).
+
+## SEO foundation (added)
+
+The site now has the technical SEO basics a brand-new local-service site
+needs before it can rank:
+
+- Unique `<title>`/meta description per page (home, work, pricing, contact)
+  instead of every page sharing the homepage's metadata.
+- Open Graph + Twitter card tags so links shared on Facebook/Nextdoor/etc.
+  show a real preview image and description.
+- `HomeAndConstructionBusiness` JSON-LD structured data in `app/layout.tsx`
+  (service-area business — no street address is published, matching how
+  GBP service-area listings work) listing the services, phone, email, and
+  the full `areaServed` list (Cleveland plus west-side and east-side
+  suburbs: Lakewood, Rocky River, Westlake, Bay Village, Cleveland
+  Heights, Shaker Heights, Euclid, Richmond Heights, Willoughby,
+  Willoughby Hills, Mentor, Painesville, Beachwood).
+- `app/sitemap.ts` and `app/robots.ts` — auto-generated `/sitemap.xml` and
+  `/robots.txt` so Google can discover and crawl every page.
+
+**Not done yet (needs a live, deployed URL first):** submitting the
+sitemap to Google Search Console, claiming the Google Business Profile,
+and building out location-specific content/backlinks for the individual
+suburbs in `areaServed` — those are the next real ranking levers once the
+site is actually online.
 
 ## Note on the contact form
 
