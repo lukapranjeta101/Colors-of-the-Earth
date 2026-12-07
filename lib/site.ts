@@ -1,4 +1,6 @@
-export const siteUrl = "https://colorsoftheearthllc.com";
+// Vercel redirects the apex domain to www (308) — canonical/OG/schema/sitemap
+// URLs must match that resolved host, or Google sees a mismatched signal.
+export const siteUrl = "https://www.colorsoftheearthllc.com";
 
 export const business = {
     name: "Colors of the Earth Painting and Remodeling",
